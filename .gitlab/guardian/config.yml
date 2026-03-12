@@ -1,0 +1,58 @@
+# Architectural Guardian Configuration
+# Place this file at .gitlab/guardian/config.yml in your project.
+
+# Path to the Mermaid architecture diagram (relative to repo root)
+architecture_file: "docs/ARCHITECTURE.md"
+
+# Languages to analyze for import violations
+languages:
+  - python
+
+# Severity thresholds
+severity:
+  # Max violations in a single file before escalating to MAJOR
+  minor_threshold: 2
+  # 3+ violations OR multi-file always triggers MAJOR
+
+# Default reviewer assigned to remediation MRs
+# Set to a GitLab username or @group
+reviewers:
+  default: "@tech-lead"
+  # Per-module overrides:
+  # overrides:
+  #   ui: "@frontend-lead"
+  #   database: "@platform-lead"
+
+# File/directory patterns to exclude from analysis
+exclude_patterns:
+  - "tests/"
+  - "test_*.py"
+  - "*_test.py"
+  - "__pycache__/"
+  - ".venv/"
+  - "venv/"
+  - "migrations/"
+  - "setup.py"
+  - "conftest.py"
+
+# Branch naming for remediation MRs
+remediation:
+  branch_prefix: "guardian/remediate"
+  # Commit message template (supports {mr_iid} placeholder)
+  commit_message: "fix(architecture): resolve boundary violations from !{mr_iid}"
+  # MR title template
+  mr_title: "🛡️ Architectural Remediation for !{mr_iid}"
+
+# Health scoring settings
+health_scoring:
+  enabled: true
+  # Points deducted per violation (floor is 0)
+  points_per_violation: 10
+  # Post health report as a separate MR comment
+  post_health_report: true
+
+# Mermaid Chart sync settings (disabled by default)
+mermaid_chart_sync:
+  enabled: false
+  # diagram_id: "your-mermaid-chart-diagram-id"
+  # api_token_env_var: "MERMAID_CHART_API_TOKEN"
